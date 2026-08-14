@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>송무 미술관 | 18세기 거장전 (Musée de Songmu)</title>
+  <meta name="description" content="18세기 프랑스 명암법과 섬세한 프레임이 돋보이는 거장작품 전람회. 온·오프라인 도슨트 및 오디오 가이드 지원.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700;900&family=Noto+Serif+KR:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Style -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="wall-burgundy light-warm">
+
+  <!-- Fixed 1016px Canvas Container -->
+  <div class="museum-app-container" id="appContainer">
+
+  <header class="museum-header" id="museumHeader">
+    <div class="header-brand">
+      <span class="museum-logo-mark"><i class="fa-solid fa-landmark-dome"></i></span>
+      <div class="museum-title-group">
+        <h1 class="museum-name">MUSÉE DE SONGMU</h1>
+        <span class="museum-sub">송무 국립 미술관 &bull; 제3전시실 (18세기 프랑스 학파)</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="btnAudioGuide" title="음성 도슨트 해설" aria-label="음성 도슨트 해설">
+        <i class="fa-solid fa-headphones-simple"></i>
+        <span class="btn-text">도슨트 오디오</span>
+      </button>
+
+      <button class="icon-btn" id="btnCurator" title="큐레이터 정밀 해설" aria-label="큐레이터 정밀 해설">
+        <i class="fa-solid fa-book-open-reader"></i>
+        <span class="btn-text">전시 해설서</span>
+      </button>
+
+      <button class="icon-btn" id="btnGuestbook" title="관람 후기 / 방명록" aria-label="관람 후기">
+        <i class="fa-solid fa-feather-pointed"></i>
+        <span class="btn-text">방명록</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Control Floating Bar for Wall & Lighting Customization -->
+  <nav class="gallery-controls-bar" aria-label="미술관 환경 설정">
+    <div class="control-group">
+      <span class="control-label"><i class="fa-solid fa-paint-roller"></i> 벽면 재질:</span>
+      <button class="theme-chip active" data-wall="wall-burgundy" title="황실 버건디 밸벳" aria-label="황실 버건디 밸벳">
+        <span class="swatch swatch-burgundy"></span>
+      </button>
+      <button class="theme-chip" data-wall="wall-olive" title="클래식 올리브" aria-label="클래식 올리브">
+        <span class="swatch swatch-olive"></span>
+      </button>
+      <button class="theme-chip" data-wall="wall-wood" title="마호가니 목재 원판" aria-label="마호가니 목재 원판">
+        <span class="swatch swatch-wood"></span>
+      </button>
+      <button class="theme-chip" data-wall="wall-slate" title="다크 석고 벽면" aria-label="다크 석고 벽면">
+        <span class="swatch swatch-slate"></span>
+      </button>
+    </div>
+
+    <div class="control-divider"></div>
+
+    <div class="control-group">
+      <span class="control-label"><i class="fa-solid fa-lightbulb"></i> 조명 연출:</span>
+      <button class="light-chip active" data-light="light-warm" title="클래식 웜 조명" aria-label="클래식 웜">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+      <button class="light-chip" data-light="light-candle" title="촛불 분위기 조명" aria-label="촛불 분위기">
+        <i class="fa-solid fa-fire"></i>
+      </button>
+      <button class="light-chip" data-light="light-cool" title="갤러리 쿨 조명" aria-label="갤러리 쿨">
+        <i class="fa-regular fa-snowflake"></i>
+      </button>
+      <button class="light-chip" data-light="light-dramatic" title="드라마틱 조명" aria-label="드라마틱">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Museum Room Scene -->
+  <main class="gallery-room" id="galleryRoom">
+    <!-- Ceiling Lamp & Hanging Cable Visuals -->
+    <div class="gallery-ceiling-mount">
+      <div class="spotlight-fixture"></div>
+      <div class="hanging-wires">
+        <div class="wire left-wire"></div>
+        <div class="wire right-wire"></div>
+      </div>
+    </div>
+
+    <!-- Directional Spotlight Beam Container -->
+    <div class="spotlight-beam" id="spotlightBeam"></div>
+
+    <!-- Artwork Display Container -->
+    <div class="artwork-exhibition-stage">
+      
+      <div class="artwork-wrapper" id="artworkWrapper" tabIndex="0" role="region" aria-label="18세기 액자 수록 명화">
+        <!-- Hanging Brass Mount Top -->
+        <div class="brass-wall-mount"></div>
+
+        <!-- The Painting Image with Frame -->
+        <div class="artwork-frame-container" id="artworkFrameContainer">
+          <img 
+            src="img/ChatGPT Image 2026년 8월 14일 오후 09_01_102.png" 
+            alt="18세기 양식 도금 액자 프레임에 담긴 초상 유채화" 
+            class="artwork-image"
+            id="artworkImg"
+            loading="eager"
+          />
+          <div class="artwork-glass-reflection"></div>
+          <div class="artwork-shadow-overlay"></div>
+          
+          <!-- Interactive Loupe / Magnifier Circle -->
+          <div class="magnifier-loupe" id="magnifierLoupe"></div>
+
+          <!-- Quick Action Hover Badge -->
+          <div class="artwork-hover-hint">
+            <span><i class="fa-solid fa-magnifying-glass-plus"></i> 클릭하여 고해상도 크게보기 / 마우스 호버로 돋보기 탐색</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brass Artwork Plaque Mounted Below Picture -->
+      <section class="brass-plaque-container" aria-label="작품 설명 명판">
+        <div class="brass-plaque" id="brassPlaque">
+          <!-- Decorative Screws on 4 corners -->
+          <span class="screw top-left"></span>
+          <span class="screw top-right"></span>
+          <span class="screw bottom-left"></span>
+          <span class="screw bottom-right"></span>
+
+          <div class="plaque-content">
+            <div class="plaque-header">
+              <span class="plaque-inv">Musée de Songmu &bull; Inv. No. 1785-FR-0402</span>
+              <span class="plaque-room">Salle 18ème Siècle</span>
+            </div>
+
+            <h2 class="plaque-title">L'Élégance de l'Ombre et de la Lumière</h2>
+            <p class="plaque-subtitle">빛과 그림자의 우아함</p>
+
+            <div class="plaque-meta-grid">
+              <div class="meta-item">
+                <span class="meta-label">작가</span>
+                <span class="meta-val">작자 미상 (프랑스 왕립 미술원 학파)</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">연대</span>
+                <span class="meta-val">c. 1785년경 (루이 16세 치세)</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">재료 및 기법</span>
+                <span class="meta-val">캔버스에 유채, 오리지널 도금 목재 프레임</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">소장처</span>
+                <span class="meta-val">송무 국립 미술관 재단 기증품</span>
+              </div>
+            </div>
+
+            <p class="plaque-description">
+              18세기 후반 프랑스 로코코 감성에서 신전절주의적 조화로 전환되는 시기의 우아함이 고스란히 담긴 작품입니다. 
+              정교하게 조각된 화려한 도금 프레임은 당시 궁정 미술의 품격을 상징하며, 캔버스 전반에 흐르는 
+              키아로스크루(Chiaroscuro) 명암법은 인물의 내면적 고요함과 영원성을 시각화합니다.
+            </p>
+
+            <div class="plaque-actions">
+              <button class="plaque-btn primary" id="plaquePlayAudio">
+                <i class="fa-solid fa-circle-play"></i> 오디오 가이드 재생 (1분 30초)
+              </button>
+              <button class="plaque-btn secondary" id="plaqueOpenDetails">
+                <i class="fa-solid fa-microscope"></i> 작품 상세 및 보존 분석
+              </button>
+              <button class="plaque-btn secondary" id="plaqueOpenZoom">
+                <i class="fa-solid fa-up-right-and-down-left-from-center"></i> 전신 확상 감상
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Audio Guide Bar Sticky Drawer (Bottom) -->
+  <div class="audio-guide-player" id="audioPlayer">
+    <div class="audio-player-inner">
+      <div class="audio-track-info">
+        <div class="audio-icon-wrap">
+          <i class="fa-solid fa-headphones"></i>
+        </div>
+        <div class="audio-text-group">
+          <span class="audio-title">송무 미술관 도슨트 해설: [빛과 그림자의 우아함]</span>
+          <span class="audio-speaker">큐레이터 김송무 박사의 오디오 도슨트</span>
+        </div>
+      </div>
+
+      <div class="audio-controls">
+        <button class="audio-control-btn" id="audioPlayPause" aria-label="재생/일시정지">
+          <i class="fa-solid fa-play"></i>
+        </button>
+        <div class="audio-progress-container">
+          <span class="time-curr" id="timeCurr">00:00</span>
+          <div class="progress-bar-bg" id="progressBarBg">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+          </div>
+          <span class="time-dur" id="timeDur">01:30</span>
+        </div>
+      </div>
+
+      <div class="audio-extra-actions">
+        <button class="text-link-btn" id="btnToggleTranscript"><i class="fa-solid fa-file-lines"></i> 자막 보기</button>
+        <button class="audio-close-btn" id="btnCloseAudio" aria-label="오디오 닫기"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <!-- Audio Transcript Drawer -->
+    <div class="audio-transcript-panel hidden" id="transcriptPanel">
+      <h3><i class="fa-solid fa-align-left"></i> 오디오 가이드 국문 스크립트</h3>
+      <p id="transcriptText">
+        "안녕하십니까, 송무 국립 미술관 제3전시실에 오신 관람객 여러분을 환영합니다. 
+        지금 여러분께서 감상하고 계신 작품은 18세기 프랑스 왕립 미술원 부근에서 제작된 최고급 회화와 그 오리지널 액자 프레임입니다. 
+        당시 프랑스 귀족 사회는 화려한 조각과 도금 기법을 동원하여 그림과 프레임을 일체화시켰습니다. 
+        부드럽게 쏟아지는 조명 아래 섬세한 붓터치와 깊이 있는 명암의 대비를 느껴보시기 바랍니다."
+      </p>
+    </div>
+  </div>
+
+  <!-- Curator Notes Side Drawer (Right Modal) -->
+  <aside class="curator-drawer" id="curatorDrawer" aria-hidden="true">
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <div class="header-tag"><i class="fa-solid fa-certificate"></i> CURATORIAL EXHIBITION NOTES</div>
+        <h2>학술 분석 및 큐레이터 리포트</h2>
+        <button class="drawer-close" id="btnCloseDrawer" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="drawer-body">
+        <section class="analysis-card">
+          <div class="card-icon"><i class="fa-solid fa-palette"></i></div>
+          <h3>1. 18세기 미술사적 기법 및 양식</h3>
+          <p>
+            본 작품은 18세기 후반(c. 1770-1790)에 유행한 <strong>키아로스크루(Chiaroscuro)</strong> 명암법과 
+            로코코 양식의 화려함이 신전절주의적 엄숙함으로 전환되는 시기의 대작입니다. 
+            인물의 표정과 배경 사이의 그라데이션 표현은 18세기 프랑스 왕립 회화 조각 아카데미(Académie Royale de Peinture et de Sculpture)의 
+            엄격한 회화 규범을 따르고 있습니다.
+          </p>
+        </section>
+
+        <section class="analysis-card">
+          <div class="card-icon"><i class="fa-solid fa-crown"></i></div>
+          <h3>2. 액자 프레임의 오리지널리티 & 조각 기법</h3>
+          <p>
+            작품에 부착된 황금빛 액자는 단순한 틀이 아닌, <strong>루이 16세 양식(Style Louis XVI)</strong>의 
+            목조 오리지널 금박 프레임입니다. 떡갈나무에 섬세한 아칸서스 잎사귀와 연꽃 문양을 각인한 뒤, 
+            얇은 금박(Gold Leaf)을 입혀 촛불 및 갤러리 조명 아래에서 눈부신 산사광을 반사하도록 설계되었습니다.
+          </p>
+        </section>
+
+        <section class="analysis-card">
+          <div class="card-icon"><i class="fa-solid fa-microscope"></i></div>
+          <h3>3. 보존 과학 상태 보고서 (Restoration Report)</h3>
+          <ul class="restoration-list">
+            <li><strong>캔버스 보존:</strong> 2024년 정밀 UV 및 엑스레이 분석 완료, 균열 최소화 처리.</li>
+            <li><strong>프레임 보식:</strong> 250여 년의 세월 동안 보존된 순금박 층 94% 원형 유지.</li>
+            <li><strong>조명 최적화:</strong> UV/IR 차단 LED 핀조명을 통한 안정한 분광 스펙트럼 조사.</li>
+          </ul>
+        </section>
+
+        <section class="analysis-card color-palette-card">
+          <h3>4. 대표 컬러 팔레트 추출</h3>
+          <div class="palette-swatches">
+            <div class="palette-box" style="background:#d4af37;" title="루이 금박 (Royal Gilded Gold)"><span>#D4AF37</span></div>
+            <div class="palette-box" style="background:#2b1810;" title="다크 앰버 (Dark Amber Oak)"><span>#2B1810</span></div>
+            <div class="palette-box" style="background:#8b0000;" title="왕실 버건디 (Imperial Burgundy)"><span>#8B0000</span></div>
+            <div class="palette-box" style="background:#f4e8c1;" title="양피지 베이지 (Parchment Cream)"><span>#F4E8C1</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="drawer-footer">
+        <p>발간: 송무 국립 미술관 보존연구소 (Songmu Conservation Institute)</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Fullscreen Lightbox / Zoom Modal -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-overlay" id="lightboxOverlay"></div>
+    <div class="lightbox-container">
+      <div class="lightbox-toolbar">
+        <span class="lightbox-title"><i class="fa-solid fa-expand"></i> 초고해상도 프레임 & 회화 관람 모드</span>
+        <div class="lightbox-controls">
+          <button id="btnZoomIn" title="확대"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+          <button id="btnZoomOut" title="축소"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+          <button id="btnResetZoom" title="원래 크기"><i class="fa-solid fa-rotate-left"></i></button>
+          <button id="btnCloseLightbox" title="닫기 (ESC)"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <div class="lightbox-viewport" id="lightboxViewport">
+        <div class="lightbox-img-wrapper" id="lightboxImgWrapper">
+          <img 
+            src="img/ChatGPT Image 2026년 8월 14일 오후 09_01_102.png" 
+            alt="고해상도 프레임 회화 이미지" 
+            id="lightboxImg"
+          />
+        </div>
+      </div>
+
+      <div class="lightbox-footer-tip">
+        <span><i class="fa-solid fa-hand-pointer"></i> 마우스 드래그로 위치 이동 / 스크롤로 Zoom In-Out 제어 가능</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visitor Guestbook Modal -->
+  <div class="modal-backdrop" id="guestbookModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-feather-pointed"></i> 미술관 관람 방명록</h2>
+        <button class="modal-close" id="btnCloseGuestbook"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form class="guestbook-form" id="guestbookForm">
+          <div class="form-row">
+            <input type="text" id="visitorName" placeholder="관람객 이름 / 닉네임" required maxlength="20">
+            <div class="rating-stars" id="starRating">
+              <span data-star="1"><i class="fa-solid fa-star"></i></span>
+              <span data-star="2"><i class="fa-solid fa-star"></i></span>
+              <span data-star="3"><i class="fa-solid fa-star"></i></span>
+              <span data-star="4"><i class="fa-solid fa-star"></i></span>
+              <span data-star="5" class="active"><i class="fa-solid fa-star"></i></span>
+            </div>
+          </div>
+          <textarea id="visitorComment" placeholder="작품 및 액자 프레임 감상평을 자유롭게 적어주세요..." required maxlength="200"></textarea>
+          <button type="submit" class="submit-btn"><i class="fa-solid fa-paper-plane"></i> 방명록 남기기</button>
+        </form>
+
+        <div class="guestbook-list-container">
+          <h3>최근 방명록 기록 (<span id="guestbookCount">0</span>)</h3>
+          <div class="guestbook-list" id="guestbookList">
+            <!-- Dynamic Guestbook Items -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="museum-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Musée de Songmu (송무 국립 미술관). All Rights Reserved.</p>
+      <p class="footer-sub">18th Century Oil Painting with Authentic Carved Gilded Frame Collection.</p>
+    </div>
+  </footer>
+  </div> <!-- End .museum-app-container -->
+
+  <!-- App Script -->
+  <script src="index.js"></script>
+</body>
+</html>
